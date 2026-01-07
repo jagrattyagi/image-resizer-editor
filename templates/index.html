@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Resizer & Editor</title>
+    <style>
+        body{
+            background: #121212;
+            color: white;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            text-align: center;
+        }
+
+        img{
+            width: 300px;
+            margin: 10px;
+            border-radius: 10px;
+        }
+
+        input, select, button{
+            margin: 5px;
+            padding: 8px;
+        }
+    </style>
+</head>
+<body>
+    <h1>
+        Image Resizer and Editor
+    </h1>
+    <form method="POST", enctype="multipart/form-data">
+        <input type="file" name="image" required><br>
+
+        <input type="number" name="width" placeholder="Width" required>
+        <input type="number" name="height" placeholder="Height" required>
+
+        <select name="effect">
+            <option value="none">None</option>
+            <option value="gray">Grayscale</option>
+            <option value="blur">Blur</option>
+            <option value="edge">Edge Detection</option>
+        </select><br>
+
+        <button type="submit">Process Image</button>
+    </form>
+
+    {% if original %}
+    <h2>Original</h2>
+    <img src="{{original}}">
+
+    <h2>Edited</h2>
+    <img src="{{output}}">
+    {% endif %}
+
+</body>
+</html>
